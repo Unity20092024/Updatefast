@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+// FIX: Import `Variants` type to correctly type the animation variants object.
+import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { X, Share2, Download, Link as LinkIcon } from 'lucide-react';
 import PolaroidCard from './PolaroidCard';
 import { downloadImage } from '../lib/imageUtils';
@@ -26,12 +27,13 @@ const ShareModal: React.FC<ShareModalProps> = ({
     downloadImage(imageUrl, `yearbook-photo-${decade}.jpg`);
   };
 
-  const backdropVariants = {
+  const backdropVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1 },
   };
 
-  const modalVariants = {
+  // FIX: Explicitly type the variants object with `Variants` to fix type inference issues.
+  const modalVariants: Variants = {
     hidden: { opacity: 0, scale: 0.9, y: 20 },
     visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', damping: 25, stiffness: 300 } },
     exit: { opacity: 0, scale: 0.9, y: 20 },
